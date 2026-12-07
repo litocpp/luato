@@ -45,11 +45,12 @@ struct MemoryStatistics {
 
 namespace luato {
 struct MemoryState {
-  PoolAllocator<VirtualMemoryAllocator> pool;
+  VirtualMemoryAllocator upstream;
+  PoolAllocator pool;
   MemoryStatistics statistics;
 
   explicit MemoryState(MemoryOptions options, usize control_bytes)
-      : pool(options.pool, VirtualMemoryAllocator{}) {
+      : pool(options.pool, ::alloc::allocator_ref(upstream)) {
     statistics.pooled = options.kind == MemoryKind::Pooled;
     statistics.control_bytes = control_bytes;
   }
@@ -79,7 +80,7 @@ public:
     auto result = state->statistics;
     if (result.pooled) {
       result.pool = Some(state->pool.statistics());
-      result.upstream = Some(state->pool.upstream_statistics());
+      result.upstream = Some(state->upstream.statistics());
     }
     return result;
   }
