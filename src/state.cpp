@@ -1723,7 +1723,7 @@ auto State::collect_garbage() -> Result<empty> {
   if (!storage_)
     return Err(moved_state_error());
   auto owner = static_cast<SharedState *>(storage_)->clone();
-  auto &storage = *owner;
+  auto &storage = *state_storage(rstd::addressof(owner));
   if (storage.executing)
     return Err(reentrant_state_error());
   ExecutionGuard guard(storage);
