@@ -1,3 +1,11 @@
+<release version="0.1.5" date="2026-12-11">
+  <description>
+    <ul>
+      <li>Keep the pool upstream owned by MemoryState.</li>
+      <li>Access Lua storage through the owning State.</li>
+    </ul>
+  </description>
+</release>
 <release version="0.1.4" date="2026-11-18">
   <description>
     <ul>
